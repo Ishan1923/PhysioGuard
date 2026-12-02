@@ -283,7 +283,7 @@ Serve local, responsive dark or light interface with strong contrast and large t
 
 The dashboard should remain responsive even if no MCU or worker is connected. Avoid exposing container-control endpoints to the web; use the local terminal for failover experiments.
 
-## 13. Proposed repository layout
+## 13. Repository layout
 
 ```text
 physioguard/
