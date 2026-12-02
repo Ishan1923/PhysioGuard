@@ -1,0 +1,44 @@
+x-backend: &backend
+  restart: unless-stopped
+  depends_on:
+    - mosquitto
+    - valkey
+x-worker: &worker
+  <<: *backend
+  image: physioguard-worker:local
+  build:
+    context: .
+    dockerfile: worker/Dockerfile
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.22
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/etc/physio/start.sh"]
+    ports: ["1883:1883"]
+    env_file: .env
+    volumes: ["./mosquitto:/etc/physio:ro"]
+  valkey:
+    image: valkey/valkey:8.1.4
+    restart: unless-stopped
+    command: ["valkey-server", "--appendonly", "yes"]
+    volumes: ["valkey-data:/data"]
+  admin:
+    <<: *backend
+    build:
+      context: .
+      dockerfile: admin/Dockerfile
+    ports: ["8000:8000"]
+    environment:
+      MQTT_PASSWORD: ${ADMIN_PASSWORD:?configure .env}
+  worker1:
+    <<: *worker
+    environment:
+      WORKER_ID: worker-01
+      MQTT_PASSWORD: ${WORKER1_PASSWORD:?configure .env}
+  worker2:
+    <<: *worker
+    environment:
+      WORKER_ID: worker-02
+      MQTT_PASSWORD: ${WORKER2_PASSWORD:?configure .env}
+volumes:
+  valkey-data:

@@ -1,0 +1,31 @@
+user admin
+topic read physioguard/raw/watch-01
+topic read physioguard/results/watch-01
+topic read physioguard/status/+
+topic read physioguard/ack/servo-01
+topic write physioguard/jobs/watch-01
+topic write physioguard/command/servo-01
+
+user worker-01
+topic read physioguard/jobs/+
+topic write physioguard/results/watch-01
+topic write physioguard/status/worker-01
+
+user worker-02
+topic read physioguard/jobs/+
+topic write physioguard/results/watch-01
+topic write physioguard/status/worker-02
+
+user watch-01
+topic write physioguard/raw/watch-01
+topic write physioguard/status/watch-01
+
+user servo-01
+topic read physioguard/command/servo-01
+topic write physioguard/status/servo-01
+topic write physioguard/ack/servo-01
+
+user replay
+topic write physioguard/raw/watch-01
+topic write physioguard/status/watch-01
+topic read physioguard/command/servo-01
